@@ -1,11 +1,24 @@
-# README
+# Changelog
+
+[![en](https://img.shields.io/badge/lang-en-red.svg)](CHANGELOG.md)
+[![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](CHANGELOG.ja.md)
+
+[![GitHub](https://img.shields.io/badge/GitHub-ohara--lab--su%2Fqn_util-181717?logo=github)](https://github.com/ohara-lab-su/qn_util/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/qn_util/en/)
+[![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
+
+## v0.0.2
+
+- Restored support for RMC_POT CFG input in the SiO₂ analysis script after the RMC package split. The script calls `rmc_util.util.cfg2poscar.cfg2poscar()` directly in place of the former `RmcPot.cfg2poscar()` method and counts Qn species from the generated `aaa.vasp`. It leaves the working `POSCAR` untouched.
+- Aligned the package and script imports with the `qn_util` namespace and declared `rmc-util>=0.2.0` as the converter dependency. VASP input priority, SNC-based Qn counting, and the standard output format are unchanged.
+- Documented how to specify elements in CFG atom-type order and run the script from a source checkout in the input directory.
 
 ## v0.0.1, 2026.10.29
 
-- pages 整理
-- ネームスペースを qn --> qn_util
-- example を scripts として qn_util install デカレンへとコピー
+- Organized the Pages documentation.
+- Renamed the package namespace from `qn` to `qn_util`.
+- Moved examples under `scripts/` for copying into the working directory with `qn_util install`.
 
 ## v0.0.0
 
-- 最低限の使っていたコードの整理と最低限のREADMEの作成
+- Organized the existing code and added a basic README.

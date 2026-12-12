@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qn-util"
-version = "0.0.0"
+version = "0.0.2"
 
 description = "Python tools for Qn network analysis of atomic structures and generation of RMC_POT FNC=3 constraints and topology files."
 authors = [
@@ -17,6 +17,7 @@ dependencies = [
     # my-modules
     # "x_logger",
     "xlogger-py",
+    "rmc-util>=0.2.0",
     "packmol-util" ,
     # fnc
     "pymatgen",

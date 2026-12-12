@@ -43,19 +43,19 @@ builder.write_all("sample")
 pip install qn-util
 ```
 
-## サンプルスクリプトの配置
+## SiO₂ の Qn 分布を集計する
 
-インストール後、作業ディレクトリで以下を実行すると、パッケージに同梱された `scripts/` 以下のファイル（Python スクリプトと `qn_config.json`）をカレントディレクトリへコピーします。
+`analyze_sio2_qn.py` は `CONTCAR`、`POSCAR`、`POSCAR.vasp`、`aaa.vasp`、`aaa.cfg` の順に入力を探します。`pip install qn-util` で変換に使う `rmc-util` も導入されます。CFG を使う場合は、`ELEMENT_INFO` を CFG の型番号順に設定します。SiO₂ の設定例は `["Si", "O"]` です。
 
-```bash
-qn_util install
-```
-
-同名ファイルが存在する場合は上書きせず、エラーで終了します。上書きする場合のみ `--force` を指定してください。
+入力ファイルがあるディレクトリで、ローカルのソースにあるスクリプトを実行します。
 
 ```bash
-qn_util install --force
+python /path/to/qn_util/scripts/analyze_sio2_qn.py
 ```
+
+CFG 入力では `rmc_util.util.cfg2poscar.cfg2poscar()` が `aaa.vasp` を作り、スクリプトがそのファイルを直接解析します。作業用 `POSCAR` は作成・更新しません。Qn の個数と比率は標準出力に表示します。`PARAMETER_MODE` が `"manual"` の場合はスクリプトの `QN_CONFIG`、`"rmc_dat"` の場合は自由形式 DAT の `[ SNC ]` を使います。
+
+[変更履歴](CHANGELOG.ja.md)
 
 ## ドキュメント
 

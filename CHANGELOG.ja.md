@@ -1,0 +1,24 @@
+# 変更履歴
+
+[![en](https://img.shields.io/badge/lang-en-red.svg)](CHANGELOG.md)
+[![ja](https://img.shields.io/badge/lang-ja-yellow.svg)](CHANGELOG.ja.md)
+
+[![GitHub](https://img.shields.io/badge/GitHub-ohara--lab--su%2Fqn_util-181717?logo=github)](https://github.com/ohara-lab-su/qn_util/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/qn_util/ja/)
+[![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.ja.html)
+
+## v0.0.2
+
+- RMC_POT の CFG を入力に使う SiO₂ 解析スクリプトが、RMC パッケージ分離後も動作するよう修正。旧 `RmcPot.cfg2poscar()` の代わりに `rmc_util.util.cfg2poscar.cfg2poscar()` を直接呼び、生成した `aaa.vasp` から Qn 分布を集計する。作業用 `POSCAR` は作成・更新しない。
+- パッケージ入口と解析スクリプトの import パスを `qn_util` に揃え、変換関数を提供する `rmc-util>=0.2.0` を依存関係に指定した。VASP 入力の探索順、SNC に基づく Qn 判定と標準出力の集計形式は従来どおり。
+- README と公開ドキュメントに、CFG の型番号順に元素を指定し、ソースツリーのスクリプトを作業ディレクトリから実行する手順を追加した。
+
+## v0.0.1, 2026.10.29
+
+- pages 整理
+- ネームスペースを qn --> qn_util
+- example を scripts として qn_util install デカレンへとコピー
+
+## v0.0.0
+
+- 最低限の使っていたコードの整理と最低限のREADMEの作成

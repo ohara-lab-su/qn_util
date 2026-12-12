@@ -4,18 +4,20 @@
 
 Qn のパラメータは手動設定または RMC_POT free-format *.dat の [ SNC ] から取得する。
 どちらの場合も Qn の数え方は RMC_POT SNC 定義の単一実装を使用する。
-CSV、TOP、FNC などのファイルは生成せず、解析結果だけを標準出力する。
+カレントディレクトリに解析対象の VASP 構造がなく ``aaa.cfg`` がある場合は、
+``rmc_util.util.cfg2poscar.cfg2poscar()`` で ``aaa.vasp`` を生成して解析する。
+CFG の型番号順に ``ELEMENT_INFO`` を設定する。変換では作業用 ``POSCAR`` を書かない。
+Qn 集計は標準出力に表示する。CSV、TOP、FNC は生成しない。
 """
 
 from pathlib import Path
 
-from rmc_dft import RmcPot, RmcPotLog
-
 # from rmc_dft.rmc_pot.qn.qn_network_analysis import QnNetworkAnalysis
 # from rmc_dft.rmc_pot.qn.vasp_structure import VaspStructure
-from qn.qn_network_analysis import QnNetworkAnalysis
-from qn.vasp_structure import VaspStructure
+from qn_util.qn_network_analysis import QnNetworkAnalysis
+from qn_util.vasp_structure import VaspStructure
 
+from rmc_util.util.cfg2poscar import cfg2poscar
 from x_logger import XLogger
 
 
@@ -27,13 +29,13 @@ from x_logger import XLogger
 #
 # 次の順番で存在を確認する。
 #
-#     1. POSCAR
-#     2. POSCAR.vasp
-#     3. aaa.vasp
-#     4. aaa.cfg
+#     1. CONTCAR
+#     2. POSCAR
+#     3. POSCAR.vasp
+#     4. aaa.vasp
+#     5. aaa.cfg
 #
-# aaa.cfgだけが存在する場合は、RmcPot.cfg2poscar()を直接使用して
-# aaa.vaspへ変換してから解析する。
+# aaa.cfg だけがある場合は、rmc_util の cfg2poscar() で作った aaa.vasp を直接解析する。
 CONTCAR_PATH = Path("CONTCAR")
 POSCAR_PATH = Path("POSCAR")
 
@@ -43,7 +45,7 @@ FALLBACK_POSCAR_PATHS = [
 ]
 CFG_PATH = Path("aaa.cfg")
 
-# aaa.cfgをaaa.vaspへ変換するときに使用する元素順。
+# aaa.cfg の型番号順の元素記号。変換時と DAT の型指定の両方に使う。
 ELEMENT_INFO = [
     "Si",
     "O",
@@ -112,62 +114,16 @@ QN_CONFIG = {
 }
 
 
-def convert_cfg_to_poscar() -> Path:
-    """aaa.cfgをaaa.vaspへ変換する。
-
-    ``conv_cfg2poscar.py aaa Si,O`` と同じ処理を、このスクリプト内で
-    直接実行する。
-
-    Returns:
-        生成されたaaa.vaspのパス。
-
-    Raises:
-        RuntimeError:
-            RmcPot.cfg2poscar()の実行後もaaa.vaspが生成されなかった場合。
-    """
-    cfg_name = CFG_PATH.stem
-
-    logger = XLogger(
-        log_level="debug",
-        logger_name="analyze_sio2_qn",
-    )
-    rmc_log = RmcPotLog(
-        cfg_name=cfg_name,
-        logger=logger,
-    )
-    rmc = RmcPot(
-        rmc_log=rmc_log,
-        cfg_name=cfg_name,
-        logger=logger,
-    )
-    rmc.cfg2poscar(
-        cfg_name=cfg_name,
-        element_info=ELEMENT_INFO,
-    )
-
-    generated_poscar_path = Path("%s.vasp" % cfg_name)
-
-    if not generated_poscar_path.is_file():
-        raise RuntimeError(
-            "%s の変換後に %s が生成されませんでした。"
-            % (
-                CFG_PATH,
-                generated_poscar_path,
-            )
-        )
-
-    return generated_poscar_path
-
-
 def resolve_poscar_path() -> Path:
     """解析対象のVASP構造ファイルを決定する。
 
     次の順番で存在を確認する。
 
-        1. POSCAR
-        2. POSCAR.vasp
-        3. aaa.vasp
-        4. aaa.cfg
+        1. CONTCAR
+        2. POSCAR
+        3. POSCAR.vasp
+        4. aaa.vasp
+        5. aaa.cfg
 
     aaa.cfgだけが存在する場合は、aaa.vaspへ変換してそのファイルを返す。
 
@@ -175,8 +131,8 @@ def resolve_poscar_path() -> Path:
         解析対象となるVASP構造ファイルのパス。
 
     Raises:
-        FileNotFoundError:
-            解析可能な入力ファイルが存在しない場合。
+        RuntimeError: CFG の変換に失敗した場合。
+        FileNotFoundError: 解析可能な入力ファイルが存在しない場合。
     """
     if CONTCAR_PATH.is_file():
         return CONTCAR_PATH
@@ -189,10 +145,20 @@ def resolve_poscar_path() -> Path:
             return fallback_poscar_path
 
     if CFG_PATH.is_file():
-        return convert_cfg_to_poscar()
+        logger = XLogger(
+            log_level="debug",
+            logger_name="analyze_sio2_qn",
+        )
+        if not cfg2poscar(
+            cfg_name=str(CFG_PATH.with_suffix("")),
+            element_info=ELEMENT_INFO,
+            logger=logger,
+        ):
+            raise RuntimeError(f"Cannot convert {CFG_PATH} to VASP format.")
+        return CFG_PATH.with_suffix(".vasp")
 
     raise FileNotFoundError(
-        "POSCAR, POSCAR.vasp, aaa.vasp, aaa.cfg のいずれも見つかりません。"
+        "CONTCAR, POSCAR, POSCAR.vasp, aaa.vasp, aaa.cfg のいずれも見つかりません。"
     )
 
 

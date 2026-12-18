@@ -7,6 +7,12 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/qn_util/en/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
 
+## v0.0.3, 2026.12.18
+
+- Standardized the annotations in `qn_util.install.install()` on `typing` types.
+  The destination uses `Optional[Path]` and the return type uses `List[Path]`.
+  Calls, copying behavior, and the Python requirement (3.10+) are unchanged.
+
 ## v0.0.2
 
 - Restored support for RMC_POT CFG input in the SiO₂ analysis script after the RMC package split. The script calls `rmc_util.util.cfg2poscar.cfg2poscar()` directly in place of the former `RmcPot.cfg2poscar()` method and counts Qn species from the generated `aaa.vasp`. It leaves the working `POSCAR` untouched.

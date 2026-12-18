@@ -7,6 +7,12 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/qn_util/ja/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.ja.html)
 
+## v0.0.3, 2026.12.18
+
+- `qn_util.install.install()` の型注釈を `typing` の記法に統一し、コピー先を
+  `Optional[Path]`、戻り値を `List[Path]` とした。呼び出し方、コピー処理、
+  対応 Python（3.10 以上）に変更はない。
+
 ## v0.0.2
 
 - RMC_POT の CFG を入力に使う SiO₂ 解析スクリプトが、RMC パッケージ分離後も動作するよう修正。旧 `RmcPot.cfg2poscar()` の代わりに `rmc_util.util.cfg2poscar.cfg2poscar()` を直接呼び、生成した `aaa.vasp` から Qn 分布を集計する。作業用 `POSCAR` は作成・更新しない。

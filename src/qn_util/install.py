@@ -1,12 +1,13 @@
 """qn_util に付属するサンプルスクリプトを作業ディレクトリへ配置する。"""
 
+from typing import List, Optional
 import argparse
 import shutil
 from importlib.resources import files
 from pathlib import Path
 
 
-def install(force: bool = False, destination: Path | None = None) -> list[Path]:
+def install(force: bool = False, destination: Optional[Path] = None) -> List[Path]:
     """同梱 scripts の全ファイルを指定先（既定はカレント）へコピーする。"""
     target = Path.cwd() if destination is None else Path(destination)
     source = files("qn_util").joinpath("scripts")

@@ -1,5 +1,6 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 # -*- coding: utf-8 -*-
+# modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)
 """VASP 構造から Qn 分布の個数と比率を表示する。
 
 Qn のパラメータは手動設定または RMC_POT free-format *.dat の [ SNC ] から取得する。

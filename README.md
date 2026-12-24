@@ -61,3 +61,7 @@ For CFG input, `rmc_util.util.cfg2poscar.cfg2poscar()` writes `aaa.vasp`, and th
 The tutorials cover Qn networks, FNC, topology, JSON configuration, and future development. The API Reference is generated from source docstrings.
 
 [日本語](https://ohara-lab-su.github.io/qn_util/ja/) / [English](https://ohara-lab-su.github.io/qn_util/en/)
+
+## Author
+
+K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp)

@@ -109,8 +109,14 @@ class RmcConstraintWriter:
                 items = neighbours.get(atom, [])
                 f.write("%d %d\n" % (atom + 1, len(items)))
                 if len(items) > 0:
-                    f.write(" ".join(str(item[0] + 1) for item in items) + "\n")
-                    f.write(" ".join(str(item[1]) for item in items) + "\n")
+                    neighbor_indices = []
+                    for item in items:
+                        neighbor_indices.append(str(item[0] + 1))
+                    f.write(" ".join(neighbor_indices) + "\n")
+                    neighbor_types = []
+                    for item in items:
+                        neighbor_types.append(str(item[1]))
+                    f.write(" ".join(neighbor_types) + "\n")
 
     @staticmethod
     def get_topology_config(

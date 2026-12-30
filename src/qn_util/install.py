@@ -9,14 +9,23 @@ from pathlib import Path
 
 def install(force: bool = False, destination: Optional[Path] = None) -> List[Path]:
     """同梱 scripts の全ファイルを指定先（既定はカレント）へコピーする。"""
-    target = Path.cwd() if destination is None else Path(destination)
+    if destination is None:
+        target = Path.cwd()
+    else:
+        target = Path(destination)
     source = files("qn_util").joinpath("scripts")
     if not source.is_dir():
         raise FileNotFoundError("パッケージ内に scripts がありません。配布設定を確認してください。")
     items = list(source.iterdir())
-    conflicts = [target / item.name for item in items if (target / item.name).exists()]
+    conflicts = []
+    for item in items:
+        if (target / item.name).exists():
+            conflicts.append(target / item.name)
     if conflicts and not force:
-        names = ", ".join(str(x) for x in conflicts)
+        conflict_names = []
+        for conflict in conflicts:
+            conflict_names.append(str(conflict))
+        names = ", ".join(conflict_names)
         raise FileExistsError(f"同名ファイルが存在します: {names}（上書きには --force を指定）")
     copied = []
     for item in items:

@@ -181,9 +181,12 @@ def resolve_qn_config():
                 dat_path = candidate
                 break
         if dat_path is None:
+            candidate_names = []
+            for path in RMC_DAT_PATHS:
+                candidate_names.append(str(path))
             raise FileNotFoundError(
                 "RMC_POT parameter file が見つかりません: %s"
-                % ", ".join(str(path) for path in RMC_DAT_PATHS)
+                % ", ".join(candidate_names)
             )
 
         config = QnNetworkAnalysis.network_config_from_rmc_dat(

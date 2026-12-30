@@ -7,6 +7,13 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/qn_util/ja/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.ja.html)
 
+## v0.0.8 (2026-12-31)
+
+- Qn の近接条件の読込み・集計、FNC・CSV の出力、スクリプト配置で条件分岐と
+  反復を明示しました。既存の SiO₂ 構造と SNC 入力で、Qn 分布と出力ファイルが
+  v0.0.7 と一致しました。
+  <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
+
 ## v0.0.7 (2026-12-24)
 
 - bugfix

@@ -9,7 +9,9 @@
 
 ## v0.0.9 (2026-12-31)
 
-- Reverted the v0.0.8 changes to SNC input, Qn analysis, FNC and CSV output,
+- Because numerous critical bugs were found in the changes made over the preceding
+  24 hours, this release reverts
+  the v0.0.8 changes to SNC input, Qn analysis, FNC and CSV output,
   and script installation. These now use the v0.0.7 implementation.
   <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
 

@@ -9,7 +9,8 @@
 
 ## v0.0.9 (2026-12-31)
 
-- v0.0.8 の変更を取り消し、SNC の読み込み、Qn 集計、FNC・CSV の出力と
+- 直前の24時間に行った一連の修正に致命的な不具合が多数見つかったため、
+  v0.0.8 の変更を取り消し、SNC の読み込み、Qn 集計、FNC・CSV の出力と
   スクリプト配置を v0.0.7 の実装に戻しました。
   <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
 

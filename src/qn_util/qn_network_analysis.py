@@ -260,22 +260,17 @@ class QnNetworkAnalysis:
                 continue
             values_list = data.get("CHEMICAL-SYMBOLS", [])
             if values_list:
-                chemical_symbols = []
-                for value in values_list[-1]:
-                    chemical_symbols.append(QnNetworkAnalysis._strip_rmc_symbol(value))
+                chemical_symbols = [
+                    QnNetworkAnalysis._strip_rmc_symbol(v) for v in values_list[-1]
+                ]
 
-        type_labels = chemical_symbols
-        if type_labels is None and atom_types is not None:
-            type_labels = list(atom_types)
+        type_labels = chemical_symbols if chemical_symbols is not None else (list(atom_types) if atom_types is not None else None)
         if type_labels is None:
             raise ConfigError(
                 "RMC_POT *.dat の atom type index を VASP 元素へ対応付けられません。"
                 " CHEMICAL-SYMBOLS または atom_types が必要です。"
             )
-        normalized_labels = []
-        for value in type_labels:
-            normalized_labels.append(QnNetworkAnalysis._strip_rmc_symbol(value))
-        type_labels = normalized_labels
+        type_labels = [QnNetworkAnalysis._strip_rmc_symbol(v) for v in type_labels]
 
         geometries = []
         for tag, data in sections:
@@ -322,12 +317,12 @@ class QnNetworkAnalysis:
                 )
 
             # STYPE の順序は Qn 判定結果に影響しないので signature では整列する。
-            second_ranges = []
-            for neighbor in second_neighbors:
-                second_ranges.append(
-                    (neighbor["type"], float(neighbor["min"]), float(neighbor["max"])),
+            signature_second = tuple(
+                sorted(
+                    (x["type"], float(x["min"]), float(x["max"]))
+                    for x in second_neighbors
                 )
-            signature_second = tuple(sorted(second_ranges))
+            )
             signature = (
                 type_labels[central_type_index - 1],
                 type_labels[first_type_index - 1],
@@ -402,20 +397,19 @@ class QnNetworkAnalysis:
 
         second_min = float(QnNetworkAnalysis.get_required(qn_config, "second_min"))
         second_max = float(QnNetworkAnalysis.get_required(qn_config, "second_max"))
-        second_neighbors = []
-        for atom_type in second_types:
-            second_neighbors.append(
-                {"type": atom_type, "min": second_min, "max": second_max},
-            )
-        return second_neighbors
+        return [
+            {"type": atom_type, "min": second_min, "max": second_max}
+            for atom_type in second_types
+        ]
 
     @staticmethod
     def validate_rmcpot_qn_config(qn_config: Dict[str, Any]) -> None:
         """RMC_POT SNC に存在しない旧 Qn 判定オプションを拒否する。"""
-        forbidden = []
-        for key in ("first_mode", "first_nearest_n", "second_use_first_network"):
-            if key in qn_config:
-                forbidden.append(key)
+        forbidden = [
+            key
+            for key in ("first_mode", "first_nearest_n", "second_use_first_network")
+            if key in qn_config
+        ]
         if forbidden:
             raise ConfigError(
                 "RMC_POT SNC に存在しない Qn 判定オプションがあります: %s. "
@@ -666,9 +660,7 @@ class QnNetworkAnalysis:
 
         # RMC_POT STYPE_FROM_TO: second type ごとに独立した距離範囲で探索する。
         # bridge_second_map は全 STYPE の和集合を保持する。
-        bridge_second_map = {}
-        for bridge in bridge_indices:
-            bridge_second_map[bridge] = []
+        bridge_second_map = {bridge: [] for bridge in bridge_indices}
         for spec, second_indices in second_indices_by_spec:
             partial_map = QnNetworkAnalysis.find_neighbors(
                 bridge_indices,
@@ -692,10 +684,11 @@ class QnNetworkAnalysis:
             data.bridges_by_central[central] = list(bridges)
             qn_value = 0
             for bridge in bridges:
-                second_hits = []
-                for second in bridge_second_map.get(bridge, []):
-                    if second != central:
-                        second_hits.append(second)
+                second_hits = [
+                    second
+                    for second in bridge_second_map.get(bridge, [])
+                    if second != central
+                ]
                 data.second_by_bridge_for_central[(central, bridge)] = second_hits
                 if second_hits:
                     qn_value += 1
@@ -1037,14 +1030,8 @@ class QnNetworkAnalysis:
                 items = neighbours.get(atom, [])
                 f.write("%d %d\n" % (atom + 1, len(items)))
                 if len(items) > 0:
-                    neighbor_indices = []
-                    for item in items:
-                        neighbor_indices.append(str(item[0] + 1))
-                    f.write(" ".join(neighbor_indices) + "\n")
-                    neighbor_types = []
-                    for item in items:
-                        neighbor_types.append(str(item[1]))
-                    f.write(" ".join(neighbor_types) + "\n")
+                    f.write(" ".join(str(item[0] + 1) for item in items) + "\n")
+                    f.write(" ".join(str(item[1]) for item in items) + "\n")
 
     @staticmethod
     def write_qn_csv_file(
@@ -1072,14 +1059,8 @@ class QnNetworkAnalysis:
             )
             for central in sorted(data.qn_by_central.keys()):
                 bridges = data.bridges_by_central[central]
-                bridge_indices = []
-                for bridge in bridges:
-                    bridge_indices.append(str(bridge + 1))
-                bridge_index_text = " ".join(bridge_indices)
-                bridge_types = []
-                for bridge in bridges:
-                    bridge_types.append(poscar.labels[bridge])
-                bridge_type_text = " ".join(bridge_types)
+                bridge_index_text = " ".join(str(bridge + 1) for bridge in bridges)
+                bridge_type_text = " ".join(poscar.labels[bridge] for bridge in bridges)
                 writer.writerow(
                     [
                         central + 1,
@@ -1189,14 +1170,14 @@ class QnNetworkAnalysis:
 
             f.write("Network counts\n")
             f.write("--------------\n")
-            first_count = 0
-            for linked_atoms in data.first_map.values():
-                first_count += len(linked_atoms)
-            f.write("central-bridge entries: %d\n" % first_count)
-            second_count = 0
-            for linked_atoms in data.bridge_second_map.values():
-                second_count += len(linked_atoms)
-            f.write("bridge-second entries : %d\n" % second_count)
+            f.write(
+                "central-bridge entries: %d\n"
+                % sum(len(v) for v in data.first_map.values())
+            )
+            f.write(
+                "bridge-second entries : %d\n"
+                % sum(len(v) for v in data.bridge_second_map.values())
+            )
             f.write("unique bond pairs      : %d\n" % len(data.bond_pairs))
             f.write("FNC=3 pairs            : %d\n" % len(data.fnc_pairs))
             fnc_error = getattr(data, "fnc_error", None)

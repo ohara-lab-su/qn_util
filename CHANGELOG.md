@@ -7,6 +7,12 @@
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Documentation-222222?logo=githubpages&logoColor=white)](https://ohara-lab-su.github.io/qn_util/en/)
 [![Ohara Lab](https://img.shields.io/badge/Ohara%20Lab-Home-4B5563?logo=homeassistant&logoColor=white)](https://ohara-lab-su.github.io/index.en.html)
 
+## v0.0.9 (2026-12-31)
+
+- Reverted the v0.0.8 changes to SNC input, Qn analysis, FNC and CSV output,
+  and script installation. These now use the v0.0.7 implementation.
+  <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
+
 ## v0.0.8 (2026-12-31)
 
 - Use explicit branching and iteration when loading Qn neighbourhood

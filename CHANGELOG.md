@@ -13,6 +13,9 @@
   24 hours, this release reverts
   the v0.0.8 changes to SNC input, Qn analysis, FNC and CSV output,
   and script installation. These now use the v0.0.7 implementation.
+  The only differences between `main` just before the [v0.0.8](https://github.com/ohara-lab-su/qn_util/pull/19)
+  update and the [v0.0.9 rollback](https://github.com/ohara-lab-su/qn_util/pull/20) are the version
+  in `pyproject.toml` and the changelogs. The v0.0.8 tag remains in place.
   <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
 
 ## v0.0.8 (2026-12-31)

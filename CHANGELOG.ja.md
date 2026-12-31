@@ -12,6 +12,9 @@
 - 直前の24時間に行った一連の修正に致命的な不具合が多数見つかったため、
   v0.0.8 の変更を取り消し、SNC の読み込み、Qn 集計、FNC・CSV の出力と
   スクリプト配置を v0.0.7 の実装に戻しました。
+  [v0.0.8 の変更](https://github.com/ohara-lab-su/qn_util/pull/19)を取り込む直前の `main` と、
+  [復元版 v0.0.9](https://github.com/ohara-lab-su/qn_util/pull/20) の差は、
+  `pyproject.toml` の版番号と変更履歴だけです。v0.0.8 のタグも残しました。
   <!-- modified by K.NAKADA (kengo.nakada@gmail.com,kengo.nakada@mat.shimane-u.ac.jp) -->
 
 ## v0.0.8 (2026-12-31)
